@@ -40,9 +40,20 @@ It is possible to set 'allowAllSignedRequests=true', but you must handle the Rem
 
   <configuration>
     <resizer>
-      <remotereader signingKey="ag383ht23sag#laf#lafF#oyfafqewt;2twfqw" allowAllSignedRequests="false" allowRedirects="5">
+      <remotereader
+          signingKey="ag383ht23sag#laf#lafF#oyfafqewt;2twfqw"
+          allowAllSignedRequests="false"
+          allowAllSignedRedirects="false"
+          allowRedirects="5"
+          requireHttps="true"
+          blockPrivateNetworks="true">
         <allow domain="imageresizing.net" /> <!-- XML whitelisting requires V3.2 or higher -->
-        <allow domain="*.imageresizing.net" onlyWhenSigned="true"/>
+        <allow domain="*.imageresizing.net" onlyWhenSigned="true" />
+        <allow domain="origin.example.com" forRedirects="false" /> <!-- Initial URL only; not allowed as a redirect target (V4.2.9+) -->
+        <allowRedirect domain="cdn.example.com" /> <!-- Redirect target only, unsigned or signed (V4.2.9+) -->
+        <allowRedirect domain="*.s3.amazonaws.com" onlyWhenSigned="true" /> <!-- Redirect target only for signed requests (V4.2.9+) -->
+        <deny domain="internal.imageresizing.net" /> <!-- Overrides <allow> and allowAllSigned* (V4.2.9+) -->
+        <denyRedirect domain="untrusted-cdn.example.com" /> <!-- Denies redirect targets only (V4.2.9+) -->
       </remotereader>
       <plugins>
         <add name="RemoteReader" />
@@ -50,9 +61,23 @@ It is possible to set 'allowAllSignedRequests=true', but you must handle the Rem
     </resizer>
   </configuration>
 
-### AllowRedirects
+### Redirects and redirect authorization (V4.2.9+)
 
-Redirects are supported, but default behavior is to throw a 500 error if more than 5 are used. You can configure the number of followed redirects with the allowRedirects setting, or set it to 0 to disable following redirects.
+In V4.2.9 and higher, HTTP redirects (`300` with `Location`, `301`, `302`, `303`, `307`, `308`) are followed manually up to `allowRedirects` hops (defaults to `5`). Both `allowRedirects` and `allowedRedirects` are honored; set either to `0` to disable following redirects (if both are specified with different values, the lower value is used and a configuration issue is logged). Exceeding the redirect limit throws a `WebException` (HTTP 500).
+
+*(Note: In V4.2.8 and earlier, `allowRedirects` was ignored — only `allowedRedirects` was read — and setting `allowedRedirects="0"` threw `ArgumentException`, while automatic redirects bypassed `<allow>` and `AllowRemoteRequest` checks. Upgrade to **ImageResizer.Plugins.RemoteReader 4.2.9+**.)*
+
+Every redirect hop is re-validated before being requested:
+
+1. **Scheme restriction:** Only `http://` and `https://` URLs are permitted (non-HTTP schemes such as `file://` or `ftp://` are always rejected with HTTP 403). Setting `requireHttps="true"` restricts both initial requests and redirect hops to `https://` only (blocking `https://` → `http://` downgrades).
+2. **Private / internal network blocking (`blockPrivateNetworks="true"`):** When enabled (defaults to `false` for backwards compatibility with intranet deployments), validates IP literals and pre-connect DNS resolutions on both the initial URL and every redirect hop, rejecting loopback, RFC 1918 LAN, CGNAT (`100.64.0.0/10`), link-local / cloud metadata (`169.254.0.0/16`, `fd00:ec2::254`), IPv6 ULA (`fc00::/7`), IPv4-mapped IPv6 (`::ffff:0:0/96`), NAT64 (`64:ff9b::/96`), 6to4, Teredo, multicast, and reserved ranges.
+3. **Signed vs. unsigned redirect rules:**
+   * Setting `allowAllSignedRequests="true"` authorizes the **initial** signed URL only; it does **not** automatically permit arbitrary redirect targets. To allow signed requests to redirect to any HTTP/HTTPS URL, explicitly set `allowAllSignedRedirects="true"` (defaults to `false`).
+   * `<allow>` rules apply to both initial requests and redirect targets (respecting `onlyWhenSigned="true|false"`), unless `forRedirects="false"` is set on the rule.
+   * `<allowRedirect>` rules apply **only** to redirect targets (supporting `domain`, `regex`, and `onlyWhenSigned="true|false"`), allowing separate redirect policies for signed and unsigned requests.
+   * `<deny>` and `<denyRedirect>` rules override `<allow>`, `<allowRedirect>`, `allowAllSignedRequests`, and `allowAllSignedRedirects`. All regex rules enforce a 200ms match timeout (failing closed on timeout).
+   * The `AllowRemoteRequest` event is invoked on every redirect hop with `args.IsRedirect == true`, `args.RedirectDepth` (1-based), `args.OriginalRemoteUrl`, `args.SignedRequest`, and `args.RemoteUrl`.
+4. **Direct API calls (`GetUriStream` / `GetUriStreamAsync` and `ImageBuilder.Build("http://...")`):** Direct programmatic calls honor `AllowedRedirects`/`maxRedirects`, `RequireHttps`, `BlockPrivateNetworks`, and `http`/`https` scheme checks, but do **not** enforce `<allow>`, `<allowRedirect>`, `<deny>`, `<denyRedirect>`, `allowAllSignedRedirects`, or `AllowRemoteRequest` rules.
 
 ## Exceptions
 
@@ -63,6 +88,8 @@ All other exceptions are WebExceptions
 
 ## Example event handler for whitelisting part of a website for relay
 
+In V4.2.9+, `AllowRemoteRequest` is called for both the initial request (`args.IsRedirect == false`) and **every redirect hop** (`args.IsRedirect == true`, `args.RedirectDepth >= 1`, `args.OriginalRemoteUrl` set to the initial URL):
+
     using ImageResizer.Plugins.RemoteReader;
 
     protected void Application_Start(object sender, EventArgs e) {
@@ -70,7 +97,12 @@ All other exceptions are WebExceptions
     }
 
     static void Current_AllowRemoteRequest(object sender, RemoteRequestEventArgs args) {
-      if (args.RemoteUrl.StartsWith("http://atrustedwebsite.com/photos/", StringComparison.OrdinalIgnoreCase))
+      if (args.RemoteUrl.StartsWith("https://atrustedwebsite.com/photos/", StringComparison.OrdinalIgnoreCase))
+        args.DenyRequest = false;
+
+      // Example: allow redirects to a trusted CDN only when the original request was signed
+      if (args.IsRedirect && args.SignedRequest &&
+          args.RemoteUrl.StartsWith("https://cdn.atrustedwebsite.com/", StringComparison.OrdinalIgnoreCase))
         args.DenyRequest = false;
     }
 
@@ -112,9 +144,14 @@ In 3.1.5 and higher, spaces are supported in URLs, but to support '+' characters
 
 ## Version history
 
-### v4.3 (current)
+### v4.3 (upcoming)
 
-All .NET Framework projects now target .NET 4.7.2 (previously 4.5/4.5.2). No functional changes to this plugin.
+All .NET Framework projects now target .NET 4.7.2 (previously 4.5/4.5.2). Includes all V4.2.9 redirect and SSRF protections.
+
+### v4.2.9
+
+* Standalone `.NET 4.5` security release (drop-in compatible with ImageResizer 4.2.x).
+* Honors both `allowRedirects` and `allowedRedirects`, fixes `ArgumentException` when set to `0`, and manually validates every redirect hop against `<allow>`, `<allowRedirect>`, `<deny>`, `<denyRedirect>`, `allowAllSignedRedirects`, `requireHttps`, `blockPrivateNetworks`, `AllowRemoteRequest`, and 200ms regex match timeouts.
 
 ### v4.2.8 and prior
 
