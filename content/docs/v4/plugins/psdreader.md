@@ -7,6 +7,8 @@
 :edit_info: develop/plugins/psdreader/readme.md
 ---
 
+# PsdReader plugin
+
 *PLEASE NOTE*
 * **Do not use with untrusted PSD files. This plugin has not undergone security testing.**
 

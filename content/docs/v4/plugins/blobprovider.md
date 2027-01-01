@@ -7,6 +7,8 @@
 :edit_info: develop/plugins/imageresizer.storage/readme.md
 ---
 
+# BlobProviderBase plugin
+
 BlobProviderBase allows you to quickly create a file provider for ImageResizer - while only implementing 2 methods. 
 
 ```

@@ -7,6 +7,8 @@
 :edit_info: develop/plugins/seamcarving/readme.md
 ---
 
+# SeamCarving plugin
+
 *PLEASE NOTE*
 * **This plugin is has been deprecated, and will be removed in a future release.**
 * **Photoshop now has this functionality, and your image editor is a more appropriate place for this kind of operation.**

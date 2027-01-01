@@ -8,6 +8,8 @@
 :edit_info: develop/plugins/ffmpeg/readme.md
 ---
 
+# FFmpeg Plugin
+
 *PLEASE NOTE*
 * **This plugin is not forwards-compatible. Avoid usage for maximum compatibility with Imageflow and future major ImageResizer releases.**
 * **Do NOT use with untrusted data. This plugin passes source files to ffmpeg.exe, which (like all software with embedded codecs), has a history of vulnerabilities.**

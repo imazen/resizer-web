@@ -7,6 +7,8 @@
 :edit_info: develop/plugins/redeye/readme.md
 ---
 
+# RedEye plugin
+
 You can find a sample project for this plugin in `\Samples\ImageStudio` within the full download 
 
 Provides automatic and manual red-eye detection and correction. For automatic face and eye detection, OpenCV is required.

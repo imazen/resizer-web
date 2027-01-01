@@ -8,6 +8,8 @@
 :edit_info: develop/plugins/remotereader/readme.md
 ---
 
+# RemoteReader plugin
+
 The RemoteReader plugin allows the ImageResizer to resize and display images that are located at any URL. Kind of like a resizing relay.
 
 There are 3 layers of security to prevent abuse.

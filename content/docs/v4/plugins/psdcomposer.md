@@ -7,6 +7,8 @@
 :edit_info: develop/plugins/psdcomposer/readme.md
 ---
 
+# PsdComposer
+
 *PLEASE NOTE*
 * **This plugin is has been deprecated, and will likely be removed in a future release. It can only handle simple tasks. It relies on GDI+, which is not capable of rendering Photoshop effects or fonts.**
 * **Feel free to fork and maintain this plugin on your own; we are no longer providing official support for it. It was working well in v4.1**
