@@ -10,6 +10,8 @@
 :edit_info: develop/plugins/freeimage/readme.md
 ---
 
+# FreeImage Plugins
+
 > **DEPRECATED (v4.3):** All four FreeImage plugin classes (`FreeImageDecoder`, `FreeImageEncoder`, `FreeImageBuilder`, `FreeImageResizer`) are marked `[Obsolete]` and emit Critical diagnostic issues at runtime. CDN auto-download of native FreeImage DLLs has been removed. These plugins will not be carried forward to future major versions. Consider migrating to Imageflow.
 
 *PLEASE NOTE*

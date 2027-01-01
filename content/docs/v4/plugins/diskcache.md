@@ -9,6 +9,8 @@
 :edit_info: develop/plugins/diskcache/readme.md
 ---
 
+# DiskCache plugin
+
 Writes resized images directly to disk, then lets IIS serve them as normal images. Uses URL rewriting, not URL redirects - this maintains the filename for SEO and reduces latency.
 
 With this plugin, a server can usually process as many concurrent 'dynamic' image requests as 'static' image requests, since there is only a 1-time hit (and it's small to begin with) for resizing an image.

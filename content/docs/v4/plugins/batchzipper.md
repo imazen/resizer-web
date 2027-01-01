@@ -8,6 +8,8 @@
 :edit_info: develop/plugins/batchzipper/readme.md
 ---
 
+# BatchZipper plugin
+
 Provides batch resizing and zip file creation, with asynchronous support. Great for generating customized user downloads.
 
 This plugin isn't actually a plugin - in fact, it wraps the ImageResizer instead of the other way around.

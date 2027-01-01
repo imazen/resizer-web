@@ -7,6 +7,8 @@
 :edit_info: develop/plugins/logging/readme.md
 ---
 
+# Logging plugin
+
 The Logging plugin allows the Image Resizer to perform logging (to disk, SQL, e-mail, whatever you configure).
 
 It is a wrapper for NLog, and as such, requires NLog.dll

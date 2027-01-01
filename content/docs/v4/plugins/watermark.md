@@ -8,6 +8,8 @@
 :edit_info: develop/plugins/watermark/readme.md
 ---
 
+# Watermark plugin
+
 The Watermark plugin in is fully XML configurable, and supports named watermark configurations,
 multiple image and text layers, layer groups, and background (as well as overlay) layers.
 The positioning system is per-layer, permits flexible pixel and percent layout, anchoring, and container selection.

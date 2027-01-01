@@ -8,6 +8,8 @@
 :edit_info: develop/plugins/s3reader2/readme.md
 ---
 
+# S3Reader2 plugin
+
 Compatible with AWSSDK 3.1+
 
 Allows images located on Amazon S3 to be processed and resized as if they were located locally on the disk.

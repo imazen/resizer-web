@@ -7,6 +7,8 @@
 :edit_info: develop/plugins/tinycache/readme.md
 ---
 
+# TinyCache plugin
+
 TinyCache is a size-limited disk cache (30MB, max 1024 cache items). It writes to a single file located at `~/App_Data/tiny_cache.cache`.
 
 The cache is stored in RAM, but periodically flushed to disk so that it can survive application restarts. It uses ProtoBuf to serialize the cache structure to disk quickly.
