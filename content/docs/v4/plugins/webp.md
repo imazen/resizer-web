@@ -7,6 +7,8 @@
 :edit_info: develop/plugins/webp/readme.md
 ---
 
+# WebP plugins
+
 With [slimmage.js, you can use WebP for supporting browsers - without breaking the others](https://github.com/imazen/slimmage). Slimmage [makes responsive images easy to implement - both client *and* true image size is controlled with css `max-width` properties](https://github.com/imazen/slimmage).
 
 We [have a guide for using Slimmage and ImageResizer together](http://imageresizing.net/blog/2013/effortless-responsive-images).

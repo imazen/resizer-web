@@ -7,6 +7,8 @@
 :edit_info: develop/plugins/mongoreader/readme.md
 ---
 
+# MongoReader plugin
+
 Allows files stored on MongoDB GridFS to be resized and processed as if they were local.
 
 ### Example URLs
