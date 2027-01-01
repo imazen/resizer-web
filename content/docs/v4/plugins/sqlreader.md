@@ -8,6 +8,8 @@
 :edit_info: develop/plugins/sqlreader/readme.md
 ---
 
+# SQLReader plugin
+
 Allows you to access binary blobs in a SQL database using a URL. Accepts integer, GUID, and string identifiers for images. 
 
 Can serve non-image files from SQL, or can be configured in 'untrusted data mode' where all SQL blobs are decoded and re-encoded to prevent any kind of attack.

@@ -7,6 +7,8 @@
 :edit_info: develop/plugins/copymetadata/readme.md
 ---
 
+# CopyMetadata plugin
+
 * **This plugin can only *copy* metadata, not read, or return it.**
 * **Future ImageResizer and Imageflow releases may not support this command. Avoid using `&copymetadata=true` for maximum forwards-compatibility.**
 

@@ -7,6 +7,8 @@
 :edit_info: develop/plugins/azurereader2/readme.md
 ---
 
+# AzureReader2 plugin
+
 Allows images located in [Azure Blob Storage](https://azure.microsoft.com/en-us/documentation/services/storage/) to be read, processed, resized, and served. Requests for unmodified images can be redirected to the blobstore itself.
 
 ## Installation

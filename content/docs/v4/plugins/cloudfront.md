@@ -7,6 +7,8 @@
 :edit_info: develop/plugins/cloudfront/readme.md
 ---
 
+# CloudFront plugin
+
 This plugin is **NOT** required to use Amazon CloudFront. It exists for historical reasons. At one time, Amazon CloudFront stripped off all querystrings.
 
 Today, just enable querystring support/preservation when you create a 'distribution' or 'endpoint'. If you can do that, you don't need this plugin.

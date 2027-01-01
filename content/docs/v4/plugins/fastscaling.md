@@ -8,6 +8,8 @@
 :edit_info: develop/plugins/fastscaling/readme.md
 ---
 
+# FastScaling plugin
+
 Unlike the FreeImage and WIC pipelines, FastScaling integrates with the default GDI+ pipeline, replacing Graphics.DrawImage() with its own algorithms. 
 This [bypasses the severe performance and moderate quality issues of Graphics.DrawImage](#drawimage), while allowing existing plugins and System.Drawing-dependent code to function as-is.
  
